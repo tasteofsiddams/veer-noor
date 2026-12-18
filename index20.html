@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wedding Invitation</title>
+<meta property="og:title" content="Wedding Invitation – Noor &amp; Veer">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Noto+Serif+Telugu:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root{--maroon:#6b0f1a;--gold:#d4a017;--cream:#fff6e5;--ink:#3a0a10;--blush:#fbe3e8;--rose:#c2415e;--emerald:#1f6f54;--goldtxt:#9a6b00}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--maroon);color:var(--cream);font-family:'Cormorant Garamond',Georgia,'Noto Serif Telugu',serif;scroll-behavior:smooth}
+  body.te h1,body.te h2,body.te h3,body.te .ev,body.te .inv-med,body.te .btn,body.te .cue,body.te .wm{font-family:'Noto Serif Telugu',serif;letter-spacing:0}
+  body.te{line-height:1.7}
+
+  /* Start page */
+  body.locked{overflow:hidden;height:100%}
+  #gate{position:fixed;inset:0;z-index:38;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;cursor:pointer;background:radial-gradient(circle at 50% 40%,#8c1a28,#3a0810 75%);transition:opacity 1s,visibility 1s;text-align:center;padding:20px}
+  body.opened #gate{opacity:0;visibility:hidden;pointer-events:none}
+  .om{font-size:clamp(5rem,22vw,9rem);color:var(--gold);line-height:1;animation:glow 2.4s ease-in-out infinite}
+  @keyframes glow{50%{text-shadow:0 0 30px var(--gold);transform:scale(1.06)}}
+  #gate h2{font-family:'Cinzel Decorative',serif;font-size:clamp(1.6rem,6vw,2.6rem);color:var(--cream)}
+  body.te #gate h2{font-family:'Noto Serif Telugu',serif}
+  #gate small{opacity:.85;font-style:italic;font-size:1.2rem}
+  #gate .tap{margin-top:10px;font-family:'Cinzel Decorative',serif;font-size:1.1rem;letter-spacing:.15em;border:1px solid var(--gold);padding:12px 28px;border-radius:40px;color:var(--gold);animation:pulse 1.6s infinite}
+  body.te #gate .tap{font-family:'Noto Serif Telugu',serif;letter-spacing:0}
+  @keyframes pulse{50%{box-shadow:0 0 18px var(--gold)}}
+
+  /* Section 1: video */
+  .hero{position:relative;height:100vh;height:100dvh;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center;background:radial-gradient(circle at 50% 40%,#a3202e,#4a0912 70%)}
+  .hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.1) 30%,rgba(40,5,10,.85))}
+  .hero-text{position:absolute;z-index:2;bottom:12%;left:0;right:0;padding:0 20px}
+  .hero-text p{font-size:clamp(1.1rem,3.5vw,1.6rem);color:var(--gold);font-style:italic}
+  .hero h1{font-family:'Cinzel Decorative',serif;font-size:clamp(1.8rem,7vw,4rem);margin:10px 0;text-shadow:0 2px 12px #000}
+  .cue{position:absolute;bottom:42px;left:50%;transform:translateX(-50%);z-index:3;color:var(--gold);letter-spacing:.2em;text-align:center;font-size:.9rem;white-space:nowrap}
+  .cue span{display:block;font-size:1.8rem;animation:bounce 1.5s infinite}
+  @keyframes bounce{50%{transform:translateY(8px)}}
+
+  /* Controls + watermark */
+  .ctl{position:fixed;top:max(14px,env(safe-area-inset-top));z-index:40;height:44px;min-width:44px;border-radius:44px;border:1px solid var(--gold);background:rgba(60,8,16,.75);color:var(--gold);font-size:1.05rem;cursor:pointer;padding:0 14px;font-family:inherit}
+  #snd{right:14px;width:44px;padding:0}
+  body.locked #snd{display:none}
+  #lang{right:66px}
+  .wm{position:fixed;left:50%;bottom:calc(8px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:39;font-family:'Cinzel Decorative',serif;font-weight:700;font-size:.78rem;letter-spacing:.1em;color:#ffe9b0;opacity:.8;padding:4px 14px;border:1px solid rgba(232,200,120,.6);border-radius:20px;background:rgba(60,8,16,.38);text-shadow:0 0 3px rgba(0,0,0,.85),0 1px 2px rgba(0,0,0,.85);pointer-events:auto;cursor:pointer;text-decoration:none;white-space:nowrap}
+  body.locked .wm{pointer-events:none}
+
+  /* Section 2: first.jpg card */
+  .card-wrap{background:#3a0810;display:flex;justify-content:center}
+  .card{position:relative;width:100%;max-width:620px}
+  .card img{display:block;width:100%;height:auto}
+  .te-title{position:absolute;left:0;right:0;bottom:20%;text-align:center;padding:0 6%;font-family:'Noto Serif Telugu',serif;font-weight:800;color:#a60f14;line-height:1.35;font-size:clamp(2.0rem,9vw,4.4rem);text-shadow:0 0 12px rgba(255,215,106,.9),0 1px 2px rgba(255,255,255,.6)}
+  .te-title.en{font-family:'Cinzel Decorative',serif;font-size:clamp(1.5rem,7vw,3rem)}
+  .te-title span{display:block;opacity:0;transform:translateY(40px) scale(.9);filter:blur(8px)}
+  .card.play .te-title span{animation:lineIn 1.2s cubic-bezier(.2,.8,.2,1) forwards,glowPulse 3s ease-in-out infinite,floaty 4s ease-in-out infinite;animation-delay:calc(var(--i)*.55s),calc(var(--i)*.55s + 1.3s),calc(var(--i)*.55s + 1.3s)}
+  @keyframes lineIn{to{opacity:1;transform:none;filter:blur(0)}}
+  @keyframes glowPulse{0%,100%{text-shadow:0 0 10px rgba(255,215,106,.8),0 1px 2px rgba(255,255,255,.6)}50%{text-shadow:0 0 26px rgba(255,200,60,1),0 0 6px rgba(255,255,255,.9)}}
+  @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+  @media (prefers-reduced-motion:reduce){.te-title span{opacity:1;transform:none;filter:none;animation:none!important}}
+
+  /* Meet the couple */
+  .photo-sec{background:var(--cream);padding:50px 20px 30px;text-align:center}
+  .photo-sec.dark{background:#3a0810;padding:60px 20px 80px;color:var(--cream)}
+  .sec-title{font-family:'Cinzel Decorative',serif;color:var(--maroon);font-size:clamp(1.5rem,6vw,2.3rem);margin-bottom:22px}
+  .sec-title.lt{color:#ffd76a;margin-bottom:10px}
+  .frame{max-width:460px;margin:0 auto;padding:12px;background:#fff;border:6px double var(--gold);box-shadow:0 0 0 8px var(--maroon),0 14px 40px rgba(0,0,0,.35);border-radius:6px}
+  .frame img{display:block;width:100%;height:auto;min-height:240px;border-radius:2px;background:linear-gradient(135deg,#f3d27a,#c0392b)}
+  .frame.small{max-width:320px}
+  .frame img.fimg{aspect-ratio:auto;height:auto;min-height:0;object-fit:contain}
+  .stage{position:relative;width:100%;aspect-ratio:4/5;touch-action:pan-y;user-select:none;-webkit-user-select:none;background:linear-gradient(135deg,#f3d27a,#c0392b);border-radius:2px;overflow:hidden}
+  .slide{position:absolute;inset:0;display:none}
+  .slide.on{display:block}
+  .slide img{width:100%;height:100%;min-height:0;object-fit:cover;object-position:center 25%;pointer-events:none}
+  #cap{margin-top:26px;color:var(--maroon);min-height:4.2rem}
+  #cap b{display:block;font-family:'Cormorant Garamond',serif;font-weight:700;font-size:clamp(1.6rem,6vw,2.1rem)}
+  #cap span{display:block;color:var(--goldtxt);font-style:italic;font-size:1.2rem}
+  .nav{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:14px}
+  .nav .pill{min-height:44px;padding:0 16px;border-radius:40px;border:1.5px solid var(--gold);background:var(--maroon);color:var(--cream);font-family:inherit;font-size:1rem;letter-spacing:.06em;cursor:pointer}
+  .circ{width:52px;height:52px;border-radius:50%;border:2px solid var(--gold);background:#fff;font-size:1.6rem;line-height:1;cursor:pointer;box-shadow:0 3px 10px rgba(107,15,26,.25)}
+  .circ[aria-current="true"]{background:var(--maroon)}
+  .hint{margin-top:10px;font-style:italic;color:var(--goldtxt);font-size:1rem}
+
+  .orn{color:var(--gold);font-size:1.6rem;margin:6px 0}
+  .inv-sm{font-style:italic;font-size:clamp(1.2rem,4.6vw,1.65rem);color:var(--goldtxt);line-height:1.5}
+  .inv-med{font-family:'Cinzel Decorative',serif;font-size:clamp(1.3rem,5.2vw,2.1rem);color:var(--maroon);margin:8px 0;line-height:1.35}
+
+  /* Timeline */
+  .tl-title{font-family:'Cinzel Decorative',serif;color:var(--maroon);font-size:clamp(1.5rem,6vw,2.3rem);margin:50px 0 26px}
+  .tl{max-width:440px;margin:0 auto;text-align:left}
+  .tl-item{position:relative;display:flex;align-items:center;gap:16px;padding-bottom:28px;opacity:0;transform:translateX(-30px);transition:opacity .7s ease,transform .7s ease}
+  .tl-item.in{opacity:1;transform:none}
+  .tl-item::after{content:"";position:absolute;left:28px;top:58px;bottom:0;width:0;border-left:2px dashed var(--gold);transform-origin:top;transform:scaleY(0);transition:transform .8s ease .5s}
+  .tl-item.in::after{transform:scaleY(1)}
+  .tl-item.last::after{display:none}
+  .ico{flex:0 0 58px;width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.9rem;background:#fff;border:2px solid var(--gold);box-shadow:0 0 0 5px var(--blush),0 4px 14px rgba(107,15,26,.25);z-index:1;overflow:hidden}
+  .ico.date{background:var(--maroon);color:var(--cream);flex-direction:column;font-family:'Cinzel Decorative',serif;font-size:1.35rem;line-height:1}
+  .ico.date small{font-size:.6rem;letter-spacing:.15em;margin-top:3px;color:#ffd76a}
+  .box{flex:1;background:rgba(255,255,255,.75);border-left:4px solid var(--gold);border-radius:0 12px 12px 0;padding:10px 16px;box-shadow:0 4px 16px rgba(107,15,26,.1);color:var(--ink)}
+  .box .tm{font-size:.95rem;letter-spacing:.06em;color:var(--emerald);font-weight:700}
+  .box .ev{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:1.5rem;color:var(--maroon);margin-top:2px}
+  .box.day-h .ev{font-size:1.15rem}
+
+  /* Details */
+  .details{background:var(--cream);color:var(--ink);padding:50px 20px 80px;text-align:center}
+  .details.tight{padding:30px 20px 10px}
+  .details h2{font-family:'Cinzel Decorative',serif;color:var(--maroon);font-size:clamp(1.8rem,6vw,3rem);margin-bottom:6px}
+  .amp{color:var(--goldtxt);font-size:1.6rem;margin:4px 0}
+  .info{max-width:520px;margin:28px auto 0;display:grid;gap:18px;font-size:1.3rem}
+  .info div{border-top:1px solid var(--gold);padding-top:14px}
+  .info b{display:block;color:var(--maroon);font-size:1.05rem;letter-spacing:.12em;color:var(--rose)}
+  .btn{display:inline-block;font-family:'Cormorant Garamond',serif;font-weight:700;font-size:1.1rem;margin-top:30px;padding:12px 28px;background:var(--maroon);color:var(--cream);text-decoration:none;border-radius:40px;letter-spacing:.1em}
+  .cd-title{font-family:'Cinzel Decorative',serif;color:var(--maroon);font-size:clamp(1.1rem,4.5vw,1.5rem);margin:38px 0 14px}
+  .cd{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:360px;margin:0 auto}
+  .cd div{background:var(--blush);border:1px solid var(--gold);border-radius:12px;padding:10px 2px;color:var(--maroon)}
+  .cd b{color:var(--emerald);display:block;font-family:'Cinzel Decorative',serif;font-size:1.7rem;line-height:1.2}
+  .cd span{font-size:.9rem;letter-spacing:.05em}
+
+  /* Meet the family */
+  .fam-block{max-width:380px;margin:30px auto 0;background:var(--cream);color:var(--ink);border:3px double var(--gold);border-radius:18px;padding:22px 16px 26px;display:flex;flex-direction:column;align-items:center}
+  .side{display:inline-block;font-family:'Cormorant Garamond','Noto Serif Telugu',serif;font-weight:700;background:var(--maroon);color:#ffd76a;font-size:1.05rem;letter-spacing:.04em;padding:6px 16px;border-radius:30px;margin-bottom:18px}
+
+  .fam-block .frame{margin-bottom:18px}
+  .photo-sec.dark .fam-block .inv-med{font-family:'Cormorant Garamond','Noto Serif Telugu',serif;font-weight:700;color:var(--maroon);text-shadow:none;font-size:clamp(1.5rem,6vw,1.85rem);line-height:1.25;text-wrap:balance;margin:0 0 6px;max-width:22rem}
+  .photo-sec.dark .fam-block .inv-sm{color:var(--ink);font-size:1.25rem;max-width:22rem;text-wrap:balance}
+  .fam-text{max-width:520px;margin:34px auto 0}
+  .photo-sec.dark .inv-sm{color:#fff6e5}
+  .photo-sec.dark .inv-med{color:#ffd76a;text-shadow:0 0 14px rgba(255,200,60,.55)}
+  .photo-sec.dark .inv-sm.last{margin-top:18px;color:var(--cream)}
+
+  /* Branding */
+  .brand{background:var(--cream);padding:50px 20px calc(80px + env(safe-area-inset-bottom,0px));text-align:center}
+  .brand-card{max-width:380px;margin:0 auto;background:var(--maroon);color:var(--cream);border:3px double var(--gold);border-radius:20px;padding:26px 20px 30px;box-shadow:0 10px 30px rgba(107,15,26,.3)}
+  .logo{width:116px;height:116px;border-radius:50%;border:2px solid var(--gold);margin:16px auto;overflow:hidden;position:relative;background:var(--maroon);box-shadow:0 0 22px rgba(255,215,106,.45)}
+  .logo::after{content:"TS";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#ffd76a;font-family:'Cinzel Decorative',serif;font-size:2rem}
+  .logo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+  .handle{color:#ffd76a;font-weight:600;font-size:1.2rem}
+  .order{font-size:1rem;margin:4px 0 0;opacity:.9;font-style:italic}
+  .brand .btn{background:var(--gold);color:#3a0a10;font-weight:600;margin-top:16px}
+
+  .reveal{opacity:0;transform:translateY(30px);transition:all 1s ease}
+  .reveal.in{opacity:1;transform:none}
+</style>
+</head>
+<body class="locked">
+
+<div id="gate">
+  <div class="om">ॐ</div>
+  <h2 data-k="gateT"></h2>
+  <small data-k="gateS"></small>
+  <div class="tap" data-k="tap"></div>
+</div>
+
+<audio id="aud" src="Meghallo.mpeg" loop preload="auto"></audio>
+<button class="ctl" id="lang" aria-label="Change language">తెలుగు</button>
+<button class="ctl" id="snd" aria-label="Toggle sound">🔊</button>
+<a class="wm" href="https://www.instagram.com/tasteofsiddams/" target="_blank" rel="noopener" aria-label="Taste of Siddams on Instagram">❁ @tasteofsiddams ❁</a>
+
+<section class="hero">
+  <video id="vid" src="ganesha.mp4" autoplay loop muted playsinline preload="auto"></video>
+  <div class="hero-text"><p data-k="hero1"></p><h1 data-k="hero2"></h1></div>
+  <div class="cue"><span data-k="cue"></span><span>⌄</span></div>
+</section>
+
+<section class="card-wrap">
+  <div class="card">
+    <img src="first.jpg" alt="Wedding invitation">
+    <div class="te-title" id="ttl"><span style="--i:0"></span><span style="--i:1"></span><span style="--i:2"></span><span style="--i:3"></span></div>
+  </div>
+</section>
+
+<!-- Meet the couple -->
+<section class="photo-sec">
+  <h2 class="sec-title" data-k="meet"></h2>
+  <div class="frame small reveal">
+    <div class="stage" id="stage" tabindex="0" role="group" aria-roledescription="carousel" aria-label="Couple photos">
+      <div class="slide"><img src="groom.png" alt="Veer, the groom" loading="lazy" decoding="async" onerror="this.removeAttribute('src')"></div>
+      <div class="slide"><img src="couple.jpeg" alt="Noor and Veer together" loading="lazy" decoding="async" onerror="this.removeAttribute('src')"></div>
+      <div class="slide"><img src="bride.png" alt="Noor, the bride" loading="lazy" decoding="async" onerror="this.removeAttribute('src')"></div>
+    </div>
+  </div>
+  <div id="cap" aria-live="polite"><b></b><span></span></div>
+  <div class="nav">
+    <button class="pill" id="toG" data-k="toG"></button>
+    <button class="circ" id="toC" aria-label="Couple photo" aria-current="true">💑</button>
+    <button class="pill" id="toB" data-k="toB"></button>
+  </div>
+  <p class="hint" data-k="hint"></p>
+</section>
+
+<!-- Names, date, venue, countdown -->
+<section class="details tight">
+  <div class="reveal">
+    <h2 data-k="n1"></h2>
+    <div class="amp">&amp;</div>
+    <h2 data-k="n2"></h2>
+  </div>
+  <div class="info reveal">
+    <div><b data-k="dateL"></b><span id="dateV"></span></div>
+    <div><b data-k="timeL"></b><span data-k="timeV"></span></div>
+    <div><b data-k="venueL"></b><span data-k="venueV"></span></div>
+  </div>
+  <h3 class="cd-title reveal" data-k="cdTitle"></h3>
+  <div class="cd reveal" role="timer" aria-live="off">
+    <div><b id="d">0</b><span data-k="days"></span></div>
+    <div><b id="h">0</b><span data-k="hours"></span></div>
+    <div><b id="m">0</b><span data-k="mins"></span></div>
+    <div><b id="s">0</b><span data-k="secs"></span></div>
+  </div>
+  <a class="btn reveal" data-k="viewLoc" href="https://maps.app.goo.gl/8JHDyZ2PomvAqR2s9" target="_blank" rel="noopener"></a>
+</section>
+
+<!-- Schedule -->
+<section class="details" style="background:var(--blush)">
+  <h3 class="tl-title" data-k="sched"></h3>
+  <div class="tl" id="tl"></div>
+</section>
+
+<!-- Meet the family -->
+<section class="photo-sec dark">
+  <h2 class="sec-title lt" data-k="famTitle"></h2>
+  <div class="orn">❁ ❁ ❁</div>
+  <p class="inv-sm" data-k="invBy"></p>
+
+  <div class="fam-block reveal">
+    <h3 class="side" data-k="gSide"></h3>
+    <div class="frame small"><img class="fimg" src="groom-family.png" alt="Raguloka family, groom's side" loading="lazy" decoding="async" onerror="this.removeAttribute('src')"></div>
+    <div class="inv-med" data-k="gNames"></div>
+    <div class="inv-sm" data-k="gText"></div>
+  </div>
+
+  <div class="fam-block reveal">
+    <h3 class="side bride" data-k="bSide"></h3>
+    <div class="frame small"><img class="fimg" src="bride-family.jpeg" alt="Porala family, bride's side" loading="lazy" decoding="async" onerror="this.removeAttribute('src')"></div>
+    <div class="inv-med" data-k="bNames"></div>
+    <div class="inv-sm" data-k="bText"></div>
+  </div>
+
+  <div class="fam-text reveal">
+    <div class="orn">❁ ❁ ❁</div>
+    <div class="inv-sm" data-k="invText"></div>
+    <div class="inv-sm last" data-k="invLast"></div>
+    <div class="orn">❁ ❁ ❁</div>
+  </div>
+</section>
+
+<!-- Branding -->
+<section class="brand" id="brand">
+  <div class="brand-card">
+  <p data-k="credit"></p>
+  <div class="logo"><img src="logo.jpeg" alt="Taste of Siddams logo" loading="lazy" onerror="this.remove()"></div>
+  <p class="handle">@tasteofsiddams</p>
+  <p class="order" data-k="order"></p>
+  <a class="btn" id="insta" href="https://www.instagram.com/tasteofsiddams/" target="_blank" rel="noopener" data-k="viewPage"></a>
+  </div>
+</section>
+
+<script>
+/* ===== EDIT HERE ===== */
+const WED = "2027-02-26T09:58:00+05:30";
+const T = {
+ en:{loc:"en-IN",btn:"తెలుగు",
+  gateT:"You Are Cordially Invited",gateS:"to our wedding celebration",tap:"Tap to open",hero1:"With the blessings of Lord Ganesha",hero2:"Wedding Invitation",cue:"Scroll down",
+  title:["Raguloka &"," Porala","Wedding","Invitation"],
+  meet:"Meet the Couple",toG:"‹ Groom",toB:"Bride ›",
+  cap:{g:["Veer","Data Engineer at Google · M.Tech"],c:["Noor & Veer","🫶"],b:["Noor","M.Tech"]},
+  n1:"Noor",n2:"Veer",dateL:"Date",timeL:"Time",timeV:"9:58 AM",venueL:"Venue",venueV:"R&M Convention Hall, Hyderabad",
+  cdTitle:"Counting down to the wedding",days:"days",hours:"hours",mins:"minutes",secs:"seconds",viewLoc:"View venue",
+  sched:"Wedding Schedule",day:n=>"Day "+n,
+  famTitle:"Meet the Family",invBy:"With Best Compliments From",
+  gSide:"Raguloka Family · Groom's Side",gNames:"Mr. and Mrs. Narayan-⁠Laxmi",
+  gText:"along with their younger son Dev and daughter Rukmini",
+  bSide:"Porala Family · Bride's Side",bNames:"Mr. and Mrs. Gonnaraju-⁠Surekha",
+  bText:"along with their elder son and daughter-in-law, Mr. and Mrs. Raju-⁠Rani",
+  invText:"cordially invite you to celebrate this joyous occasion.",
+  invLast:"We look forward to celebrating with you",credit:"Created by Taste of Siddams",
+  order:"Want an invitation like this? Contact us through our Instagram page.",viewPage:"View page"},
+ te:{loc:"te-IN",btn:"English",
+  gateT:"మీకు సాదర ఆహ్వానం",gateS:"మా వివాహ వేడుకకు",tap:"తెరవడానికి ఇక్కడ నొక్కండి",hero1:"శ్రీ గణేశుని ఆశీస్సులతో",hero2:"వివాహ ఆహ్వానం",cue:"క్రిందికి జరపండి",
+  title:["రఘులోక మరియు పొరాల","వారి","పెండ్లి పిలుపు"],
+  meet:"వధూవరుల పరిచయం",toG:"‹ వరుడు",toB:"వధువు ›",hint:"వరుడి కోసం ఎడమకు, వధువు కోసం కుడికి స్వైప్ చేయండి",
+  cap:{g:["వీర్","గూగుల్‌లో డేటా ఇంజనీర్, ఎం.టెక్"],c:["నూర్ & వీర్","🫶"],b:["నూర్","ఎం.టెక్"]},
+  n1:"నూర్",n2:"వీర్",dateL:"తేదీ",timeL:"సమయం",timeV:"ఉదయం 9:58",venueL:"వేదిక",venueV:"ఆర్&ఎం కన్వెన్షన్ హాల్, హైదరాబాద్",
+  cdTitle:"వివాహానికి ఇంకా మిగిలి ఉన్న సమయం",days:"రోజులు",hours:"గంటలు",mins:"నిమిషాలు",secs:"సెకన్లు",viewLoc:"స్థానం చూడండి",
+  sched:"వివాహ వేడుకల కార్యక్రమాలు",day:n=>"రోజు "+n,
+  famTitle:"కుటుంబ పరిచయం",invBy:"సాదరంగా ఆహ్వానించువారు",
+  gSide:"రఘులోక కుటుంబం · వరుడి తరపు",gNames:"శ్రీమతి లక్ష్మి - శ్రీ నారాయణ్ గార్లు",
+  gText:"వారి చిన్న కుమారుడు దేవ్, కుమార్తె రుక్మిణితో కలిసి",
+  bSide:"పొరాల కుటుంబం · వధువు తరపు",bNames:"శ్రీమతి సురేఖ - శ్రీ గొన్నరాజు గార్లు",
+  bText:"వారి పెద్ద కుమారుడు, కోడలు శ్రీ రాజు - శ్రీమతి రాణి గార్లతో కలిసి",
+  invText:"ఈ శుభకార్య వేడుకలో పాల్గొని నూతన వధూవరులను ఆశీర్వదించవలసిందిగా మిమ్మల్ని సాదరంగా ఆహ్వానిస్తున్నారు.",
+  invLast:"మీతో కలిసి వేడుక జరుపుకోవడానికి ఎదురుచూస్తున్నాము",credit:"Taste of Siddams రూపొందించినది",
+  order:"ఇలాంటి ఆహ్వానం కావాలా? మా ఇన్‌స్టాగ్రామ్ పేజీలో ఆర్డర్ చేయండి.",viewPage:"మా పేజీని సందర్శించండి"}
+};
+/* day header = [date, day number]; event = [emoji, [time en, te], [name en, te]] */
+const TL = [
+ ["2027-02-23",1],
+ ["💃",["6:00 PM","సాయంత్రం 6:00"],["Pre Wedding","ప్రీ వెడ్డింగ్"]],
+ ["🥂",["8:00 PM","రాత్రి 8:00"],["Bachelors Party","బ్యాచిలర్స్ పార్టీ"]],
+ ["2027-02-24",2],
+ ["🌼",["9:00 AM","ఉదయం 9:00"],["Haldi","హల్దీ"]],
+ ["🌿",["12:00 PM","మధ్యాహ్నం 12:00"],["Mehendi","మెహందీ"]],
+ ["2027-02-25",3],
+ ["✨",["2:00 PM","మధ్యాహ్నం 2:00"],["Kurallu","కురల్లు"]],
+ ["🤵",["6:00 PM","సాయంత్రం 6:00"],["Pellikoduku & Pellikuthuru","పెళ్లికొడుకు & పెళ్లికూతురు"]],
+ ["2027-02-26",4],
+ ["💍",["Morning · 9:58 AM","ఉదయం · 9:58"],["Wedding","వివాహం"]],
+ ["🥘",["Afternoon · 1:00 PM onwards","మధ్యాహ్నం · 1:00 నుండి"],["Lunch","భోజనం"]],
+ ["2027-02-27",5],
+ ["📸",["11:00 AM onwards (Groom's Home)","ఉదయం 11:00 నుండి (వరుడి ఇంట్లో)"],["Reception","రిసెప్షన్"]]
+];
+/* ===================== */
+const $ = id => document.getElementById(id);
+let L = "en", cur = 1, tlDone = false;
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const fd = (d, o) => {
+  const date = new Date(d);
+  if (isNaN(date.getTime())) return "Invalid Date";
+  return date.toLocaleDateString(T[L].loc, {...o, timeZone: "Asia/Kolkata"});
+};
+const tio = new IntersectionObserver((es,ob)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");ob.unobserve(e.target);}}),{threshold:.4});
+
+function renderTL(){
+  const box = $("tl"); box.innerHTML = "";
+  TL.forEach((r,i) => {
+    const div = document.createElement("div");
+    div.className = "tl-item" + (i === TL.length-1 ? " last" : "");
+    if (r.length === 2) {
+      div.innerHTML = `<div class="ico date">${fd(r[0],{day:"numeric"})}<small>${fd(r[0],{month:"short"})}</small></div><div class="box day-h"><div class="tm">${fd(r[0],{weekday:"long"})}</div><div class="ev">${T[L].day(r[1])}</div></div>`;
+    } else {
+      const k = L === "en" ? 0 : 1;
+      div.innerHTML = `<div class="ico">${r[0]}</div><div class="box"><div class="tm">${r[1][k]}</div><div class="ev">${r[2][k]}</div></div>`;
+    }
+    box.append(div);
+    if (tlDone) div.classList.add("in"); else tio.observe(div);
+  });
+  tlDone = true;
+}
+function showCap(){
+  const [n,s] = T[L].cap["gcb"[cur]];
+  $("cap").firstElementChild.textContent = n; $("cap").lastElementChild.textContent = s;
+  $("toC").setAttribute("aria-current", cur === 1);
+}
+function go(to){
+  if (to < 0 || to > 2 || to === cur) return;
+  const dir = to < cur ? 1 : -1, sl = document.querySelectorAll(".slide");
+  sl.forEach((el,i) => el.classList.toggle("on", i === to));
+  if (!reduce) sl[to].animate([{transform:`translateX(${-dir*40}%)`,opacity:0},{transform:"none",opacity:1}],{duration:280,easing:"ease-out"});
+  cur = to; showCap();
+}
+function render(){
+  const t = T[L];
+  document.documentElement.lang = L;
+  document.body.classList.toggle("te", L === "te");
+  document.querySelectorAll("[data-k]").forEach(el => { if (typeof t[el.dataset.k] === "string") el.textContent = t[el.dataset.k]; });
+  $("lang").textContent = t.btn;
+  $("ttl").classList.toggle("en", L === "en");
+  $("ttl").querySelectorAll("span").forEach((s,i) => s.textContent = t.title[i] || "");
+  $("dateV").textContent = fd(WED,{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+  renderTL(); showCap();
+}
+function tick(){
+  const diff = Math.max(0, new Date(WED) - Date.now());
+  $("d").textContent = Math.floor(diff/864e5);
+  $("h").textContent = Math.floor(diff/36e5)%24;
+  $("m").textContent = Math.floor(diff/6e4)%60;
+  $("s").textContent = Math.floor(diff/1e3)%60;
+}
+
+/* carousel: left swipe -> groom, right swipe -> bride */
+document.querySelectorAll(".slide")[cur].classList.add("on");
+$("toC").onclick = () => go(1); $("toG").onclick = () => go(0); $("toB").onclick = () => go(2);
+let x0 = null; const stage = $("stage");
+stage.addEventListener("pointerdown", e => { x0 = e.clientX; });
+stage.addEventListener("pointerup", e => { if (x0 === null) return; const dx = e.clientX - x0; x0 = null; if (Math.abs(dx) > 40) go(dx < 0 ? cur-1 : cur+1); });
+stage.addEventListener("pointercancel", () => { x0 = null; });
+stage.addEventListener("keydown", e => { if (e.key === "ArrowLeft") go(cur-1); if (e.key === "ArrowRight") go(cur+1); });
+
+/* language, sound (music starts when the guest taps the start page) */
+$("lang").onclick = () => { L = L === "en" ? "te" : "en"; render(); };
+const aud = $("aud"), snd = $("snd"), vid = $("vid");
+vid.play().catch(()=>{});
+$("gate").addEventListener("click", () => {
+  document.body.classList.add("opened"); document.body.classList.remove("locked");
+  window.scrollTo(0,0); vid.currentTime = 0; vid.play().catch(()=>{});
+  aud.currentTime = 0; aud.volume = .9; aud.play().catch(() => { snd.textContent = "🔇"; });
+}, {once:true});
+snd.onclick = () => {
+  if (aud.paused) { aud.play().catch(()=>{}); snd.textContent = "🔊"; }
+  else { aud.pause(); snd.textContent = "🔇"; }
+};
+
+const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add("in")), {threshold:.2});
+document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+document.querySelectorAll(".card").forEach(c => new IntersectionObserver((es,ob) => es.forEach(e => { if (e.isIntersecting) { c.classList.add("play"); ob.disconnect(); } }), {threshold:.25}).observe(c));
+
+render(); tick(); setInterval(tick, 1000);
+</script>
+</body>
+</html>
